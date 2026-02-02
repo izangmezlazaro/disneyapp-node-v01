@@ -10,7 +10,15 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
-res.json({ ok: true, world: "Disney activo." });
+	res.json({ ok: true, world: "Disney activo." });
+});
+
+app.get("/", (_req, res) => {
+	res.json({
+		ok: true,
+		message: "API Disney - endpoints:",
+		routes: ["/health", "/api/movies"]
+	});
 });
 
 app.use("/api/movies", createMovieRouter(db));
